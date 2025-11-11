@@ -14,9 +14,6 @@ function iterativeFibo(totalNums) {
   return seq;
 }
 
-let totalNums = process.argv.slice(2);
-console.log("Iteratively speaking:", iterativeFibo(totalNums));
-
 function recurFibo(totalNums) {
   //term_n = term_n_minusone - term_n_minustwo
   // t8 = t7 + t6
@@ -39,4 +36,17 @@ function recurFibo(totalNums) {
   }
 }
 
-console.log("Recursively speaking: ", recurFibo(totalNums));
+if (process.argv.length === 2) {
+  console.error("Expected -- one numeric argument!");
+  process.exit(1);
+}
+
+let totalNums = +process.argv.slice(2);
+if (Number.isNaN(totalNums)) {
+  console.error("Expected -- numeric argument!");
+  process.exit(1);
+} else {
+  console.log("Iteratively speaking:", iterativeFibo(totalNums));
+
+  console.log("Recursively speaking: ", recurFibo(totalNums));
+}
